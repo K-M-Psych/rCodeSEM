@@ -1,47 +1,48 @@
-####Setup START####
-setwd("C:/Users/krish/Desktop/University Studies/UoB Masters/MCD/PT2/TrialOne")
+#### Setup START####
+setwd("C:/Users/[DIRECTORY_NAME]/PT2/TrialOne")
 
-#Import data, Activate packages
+# Import data, Activate packages
 library(haven)
 library(psych)
 library(lavaan)
 library(semPlot)
 library(semTools)
 library(corrplot)
-library(summarytools) #(Soetewey, 2020)
+library(summarytools) # (Soetewey, 2020)
 
 PT2D <- read_sav("2026_Assessment_2_Backup.sav")
 
 View(PT2D)
-####Setup END####
-####Descriptives START####
-#Overall Descriptives
+#### Setup END####
+#### Descriptives START####
+# Overall Descriptives
 sink(
-  "C:/Users/krish/Desktop/University Studies/UoB Masters/MCD/PT2/TrialOne/22x11x26/Descriptives22x11x26.txt"
+  "C:/Users/[DIRECTORY_NAME]/PT2/TrialOne/22x11x26/Descriptives22x11x26.txt"
 )
 summarytools::descr(PT2D, headings = FALSE, transpose = TRUE)
 sink()
 
-#Descriptives By bsex
+# Descriptives By bsex
 bsex <- factor(PT2D$bsex,
-               c(1, 2),
-               labels = c("Male", "Female"),
-               ordered = FALSE)
+  c(1, 2),
+  labels = c("Male", "Female"),
+  ordered = FALSE
+)
 
 sink(
-  "C:/Users/krish/Desktop/University Studies/UoB Masters/MCD/PT2/TrialOne/22x11x26/SexSplitDescriptives22x11x26.txt"
+  "C:/Users/[DIRECTORY_NAME]/PT2/TrialOne/22x11x26/SexSplitDescriptives22x11x26.txt"
 )
 by(
   data = PT2D,
-  INDICES   = PT2D$bsex,
-  FUN       = summarytools::descr,
-  stats     = "common",
+  INDICES = PT2D$bsex,
+  FUN = summarytools::descr,
+  stats = "common",
   transpose = TRUE
 )
 
 sink()
-####Descriptives END####
-####Individual Times Models START####
+#### Descriptives END####
+#### Individual Times Models START####
 PT2D[, c(
   "b51",
   "b52",
@@ -74,7 +75,7 @@ PT2D[, c(
     "b166",
     "b167"
   )], ordered)
-IndvT1 <- '
+IndvT1 <- "
 TimeOne =~ 1*b51+b52+b53+b54+b55+b56+b57
 
 b51|0*t1
@@ -89,9 +90,9 @@ b57|t1
 
 TimeOne~~TimeOne
 TimeOne~1
-'
+"
 
-IndvT2 <- '
+IndvT2 <- "
 TimeTwo =~ 1*b161+b162+b163+b164+b165+b166+b167
 
 b161|0*t1
@@ -106,7 +107,7 @@ b167|t1
 
 TimeTwo~~TimeTwo
 TimeTwo~1
-'
+"
 
 T1CFA <- lavaan::cfa(
   IndvT1,
@@ -125,7 +126,7 @@ T2CFA <- lavaan::cfa(
 )
 
 sink(
-  "C:/Users/krish/Desktop/University Studies/UoB Masters/MCD/PT2/TrialOne/22x11x26/IndvModelIimeOne22x11x26.txt"
+  "C:/Users/[DIRECTORY_NAME]/PT2/TrialOne/22x11x26/IndvModelIimeOne22x11x26.txt"
 )
 
 summary(
@@ -141,7 +142,7 @@ modindices(T1CFA, sort = TRUE, maximum.number = 10)
 sink()
 
 sink(
-  "C:/Users/krish/Desktop/University Studies/UoB Masters/MCD/PT2/TrialOne/22x11x26/IndivModelTimeTwo22x11x26.txt"
+  "C:/Users/[DIRECTORY_NAME]/PT2/TrialOne/22x11x26/IndivModelTimeTwo22x11x26.txt"
 )
 
 summary(
@@ -155,9 +156,9 @@ summary(
 modindices(T2CFA, sort = TRUE, maximum.number = 10)
 
 sink()
-####Individual Times END####
-####Configural START####
-ConfigMod <- '
+#### Individual Times END####
+#### Configural START####
+ConfigMod <- "
 TimeOne =~ 1*b51+b52+b53+b54+b55+b56+b57
 TimeTwo =~ 1*b161+b162+b163+b164+b165+b166+b167
 
@@ -191,7 +192,7 @@ b55~~b165
 b56~~b166
 b57~~b167
 
-'
+"
 ConfigInvarCFA <- lavaan::cfa(
   ConfigMod,
   data = PT2D,
@@ -216,7 +217,7 @@ ConfigInvarCFA <- lavaan::cfa(
 )
 
 sink(
-  "C:/Users/krish/Desktop/University Studies/UoB Masters/MCD/PT2/TrialOne/22x11x26/ConfiguralInvarianceModel22x11x26.txt"
+  "C:/Users/[DIRECTORY_NAME]/PT2/TrialOne/22x11x26/ConfiguralInvarianceModel22x11x26.txt"
 )
 
 summary(
@@ -232,15 +233,15 @@ modindices(ConfigInvarCFA, sort = TRUE, maximum.number = 10)
 sink()
 
 sink(
-  "C:/Users/krish/Desktop/University Studies/UoB Masters/MCD/PT2/TrialOne/22x11x26/ModelComparisons22x11x26.txt",
+  "C:/Users/[DIRECTORY_NAME]/PT2/TrialOne/22x11x26/ModelComparisons22x11x26.txt",
   append = TRUE
 )
 
 lavTestLRT(object = ConfigInvarCFA)
 sink()
-####Configural END####
-####Metric START####
-dMetricMod <- '
+#### Configural END####
+#### Metric START####
+dMetricMod <- "
 TimeOne =~ 1*b51+p1*b52+p2*b53+p3*b54+p4*b55+p5*b56+p6*b57
 TimeTwo =~ 1*b161+p1*b162+p2*b163+p3*b164+p4*b165+p5*b166+p6*b167
 
@@ -273,7 +274,7 @@ b54~~b164
 b55~~b165
 b56~~b166
 b57~~b167
-'
+"
 MetricInvarCFA <- lavaan::cfa(
   MetricMod,
   data = PT2D,
@@ -298,7 +299,7 @@ MetricInvarCFA <- lavaan::cfa(
 )
 
 sink(
-  "C:/Users/krish/Desktop/University Studies/UoB Masters/MCD/PT2/TrialOne/22x11x26/MetricInvarianceModel22x11x26.txt"
+  "C:/Users/[DIRECTORY_NAME]/PT2/TrialOne/22x11x26/MetricInvarianceModel22x11x26.txt"
 )
 
 summary(
@@ -314,16 +315,18 @@ modindices(MetricInvarCFA, sort = TRUE, maximum.number = 10)
 sink()
 
 sink(
-  "C:/Users/krish/Desktop/University Studies/UoB Masters/MCD/PT2/TrialOne/22x11x26/ModelComparisons22x11x26.txt",
+  "C:/Users/[DIRECTORY_NAME]/PT2/TrialOne/22x11x26/ModelComparisons22x11x26.txt",
   append = TRUE
 )
 
-lavTestLRT(object = ConfigInvarCFA, MetricInvarCFA,  
-           type = "Chisq")
+lavTestLRT(
+  object = ConfigInvarCFA, MetricInvarCFA,
+  type = "Chisq"
+)
 sink()
-####Metric END####
-####Scalar START####
-ScalarMod <- '
+#### Metric END####
+#### Scalar START####
+ScalarMod <- "
 TimeOne =~ 1*b51+p1*b52+p2*b53+p3*b54+p4*b55+p5*b56+p6*b57
 TimeTwo =~ 1*b161+p1*b162+p2*b163+p3*b164+p4*b165+p5*b166+p6*b167
 
@@ -356,7 +359,7 @@ b54~~b164
 b55~~b165
 b56~~b166
 b57~~b167
-'
+"
 ScalarInvarCFA <- lavaan::cfa(
   ScalarMod,
   data = PT2D,
@@ -381,7 +384,7 @@ ScalarInvarCFA <- lavaan::cfa(
 )
 
 sink(
-  "C:/Users/krish/Desktop/University Studies/UoB Masters/MCD/PT2/TrialOne/22x11x26/ScalarInvarianceModel22x11x26.txt"
+  "C:/Users/[DIRECTORY_NAME]/PT2/TrialOne/22x11x26/ScalarInvarianceModel22x11x26.txt"
 )
 
 summary(
@@ -397,15 +400,15 @@ modindices(ScalarInvarCFA, sort = TRUE, maximum.number = 10)
 sink()
 
 sink(
-  "C:/Users/krish/Desktop/University Studies/UoB Masters/MCD/PT2/TrialOne/22x11x26/ModelComparisons22x11x26.txt",
+  "C:/Users/[DIRECTORY_NAME]/PT2/TrialOne/22x11x26/ModelComparisons22x11x26.txt",
   append = TRUE
 )
 
 lavTestLRT(object = MetricInvarCFA, ScalarInvarCFA)
 sink()
-####Scalar END####
-####Partial-3 START####
-Partial3Mod <- '
+#### Scalar END####
+#### Partial-3 START####
+Partial3Mod <- "
 TimeOne =~ 1*b51+p1*b52+p2*b53+p3*b54+p4*b55+p5*b56+p6*b57
 TimeTwo =~ 1*b161+p1*b162+p2*b163+p3*b164+p4*b165+p5*b166+p6*b167
 
@@ -438,7 +441,7 @@ b54~~b164
 b55~~b165
 b56~~b166
 b57~~b167
-'
+"
 Part3InvarCFA <- lavaan::cfa(
   Partial3Mod,
   data = PT2D,
@@ -463,7 +466,7 @@ Part3InvarCFA <- lavaan::cfa(
 )
 
 sink(
-  "C:/Users/krish/Desktop/University Studies/UoB Masters/MCD/PT2/TrialOne/22x11x26/Partial3InvarianceModel22x11x26.txt"
+  "C:/Users/[DIRECTORY_NAME]/PT2/TrialOne/22x11x26/Partial3InvarianceModel22x11x26.txt"
 )
 
 summary(
@@ -479,15 +482,15 @@ modindices(Part3InvarCFA, sort = TRUE, maximum.number = 10)
 sink()
 
 sink(
-  "C:/Users/krish/Desktop/University Studies/UoB Masters/MCD/PT2/TrialOne/22x11x26/ModelComparisons22x11x26.txt",
+  "C:/Users/[DIRECTORY_NAME]/PT2/TrialOne/22x11x26/ModelComparisons22x11x26.txt",
   append = TRUE
 )
 
 lavTestLRT(object = MetricInvarCFA, Part3InvarCFA)
 sink()
-####Partial-3 END####
-####Partial-3/5 START####
-Partial3x5Mod <- '
+#### Partial-3 END####
+#### Partial-3/5 START####
+Partial3x5Mod <- "
 TimeOne =~ 1*b51+p1*b52+p2*b53+p3*b54+p4*b55+p5*b56+p6*b57
 TimeTwo =~ 1*b161+p1*b162+p2*b163+p3*b164+p4*b165+p5*b166+p6*b167
 
@@ -520,7 +523,7 @@ b54~~b164
 b55~~b165
 b56~~b166
 b57~~b167
-'
+"
 Part3x5InvarCFA <- lavaan::cfa(
   Partial3x5Mod,
   data = PT2D,
@@ -545,7 +548,7 @@ Part3x5InvarCFA <- lavaan::cfa(
 )
 
 sink(
-  "C:/Users/krish/Desktop/University Studies/UoB Masters/MCD/PT2/TrialOne/22x11x26/Partial3x5InvarianceModel22x11x26.txt"
+  "C:/Users/[DIRECTORY_NAME]/PT2/TrialOne/22x11x26/Partial3x5InvarianceModel22x11x26.txt"
 )
 
 summary(
@@ -561,15 +564,15 @@ modindices(Part3x5InvarCFA, sort = TRUE, maximum.number = 10)
 sink()
 
 sink(
-  "C:/Users/krish/Desktop/University Studies/UoB Masters/MCD/PT2/TrialOne/22x11x26/ModelComparisons22x11x26.txt",
+  "C:/Users/[DIRECTORY_NAME]/PT2/TrialOne/22x11x26/ModelComparisons22x11x26.txt",
   append = TRUE
 )
 
 lavTestLRT(object = MetricInvarCFA, Part3x5InvarCFA)
 sink()
-####Partial-3/5 END####
-####Equal Factor Variance-3/5 START####
-EV3x5Mod <- '
+#### Partial-3/5 END####
+#### Equal Factor Variance-3/5 START####
+EV3x5Mod <- "
 TimeOne =~ 1*b51+p1*b52+p2*b53+p3*b54+p4*b55+p5*b56+p6*b57
 TimeTwo =~ 1*b161+p1*b162+p2*b163+p3*b164+p4*b165+p5*b166+p6*b167
 
@@ -602,7 +605,7 @@ b54~~b164
 b55~~b165
 b56~~b166
 b57~~b167
-'
+"
 EV3x5InvarCFA <- lavaan::cfa(
   EV3x5Mod,
   data = PT2D,
@@ -627,7 +630,7 @@ EV3x5InvarCFA <- lavaan::cfa(
 )
 
 sink(
-  "C:/Users/krish/Desktop/University Studies/UoB Masters/MCD/PT2/TrialOne/22x11x26/EV3x5InvarianceModel22x11x26.txt"
+  "C:/Users/[DIRECTORY_NAME]/PT2/TrialOne/22x11x26/EV3x5InvarianceModel22x11x26.txt"
 )
 
 summary(
@@ -643,15 +646,15 @@ modindices(EV3x5InvarCFA, sort = TRUE, maximum.number = 10)
 sink()
 
 sink(
-  "C:/Users/krish/Desktop/University Studies/UoB Masters/MCD/PT2/TrialOne/22x11x26/ModelComparisons22x11x26.txt",
+  "C:/Users/[DIRECTORY_NAME]/PT2/TrialOne/22x11x26/ModelComparisons22x11x26.txt",
   append = TRUE
 )
 
 lavTestLRT(object = Part3x5InvarCFA, EV3x5InvarCFA)
 sink()
-####Equal Factor Variance-3/5 END####
-####Equal Factor Variance and Means-3/5 START####
-EqVMean3x5Mod <- '
+#### Equal Factor Variance-3/5 END####
+#### Equal Factor Variance and Means-3/5 START####
+EqVMean3x5Mod <- "
 TimeOne =~ 1*b51+p1*b52+p2*b53+p3*b54+p4*b55+p5*b56+p6*b57
 TimeTwo =~ 1*b161+p1*b162+p2*b163+p3*b164+p4*b165+p5*b166+p6*b167
 
@@ -684,7 +687,7 @@ b54~~b164
 b55~~b165
 b56~~b166
 b57~~b167
-'
+"
 EqVMean3x5InvarCFA <- lavaan::cfa(
   EqVMean3x5Mod,
   data = PT2D,
@@ -709,7 +712,7 @@ EqVMean3x5InvarCFA <- lavaan::cfa(
 )
 
 sink(
-  "C:/Users/krish/Desktop/University Studies/UoB Masters/MCD/PT2/TrialOne/22x11x26/EqVMean3x5InvarianceModel22x11x26.txt"
+  "C:/Users/[DIRECTORY_NAME]/PT2/TrialOne/22x11x26/EqVMean3x5InvarianceModel22x11x26.txt"
 )
 
 summary(
@@ -725,15 +728,15 @@ modindices(EqVMean3x5InvarCFA, sort = TRUE, maximum.number = 10)
 sink()
 
 sink(
-  "C:/Users/krish/Desktop/University Studies/UoB Masters/MCD/PT2/TrialOne/22x11x26/ModelComparisons22x11x26.txt",
+  "C:/Users/[DIRECTORY_NAME]/PT2/TrialOne/22x11x26/ModelComparisons22x11x26.txt",
   append = TRUE
 )
 
 lavTestLRT(object = EV3x5InvarCFA, EqVMean3x5InvarCFA)
 sink()
-####Equal Factor Variance and Means-3/5 END####
-####Rank Order Stability START####
-ROSMod <- '
+#### Equal Factor Variance and Means-3/5 END####
+#### Rank Order Stability START####
+ROSMod <- "
 TimeOne =~ 1*b51+b52+b53+b54+b55+b56+b57
 TimeTwo =~ 1*b161+b162+b163+b164+b165+b166+b167
 
@@ -767,7 +770,7 @@ b56~~b166
 b57~~b167
 
 TimeTwo ~ 1 + TimeOne
-'
+"
 ROSCFA <- lavaan::cfa(
   ROSMod,
   data = PT2D,
@@ -792,7 +795,7 @@ ROSCFA <- lavaan::cfa(
 )
 
 sink(
-  "C:/Users/krish/Desktop/University Studies/UoB Masters/MCD/PT2/TrialOne/22x11x26/Rank-OrderStabilityModel22x11x26.txt"
+  "C:/Users/[DIRECTORY_NAME]/PT2/TrialOne/22x11x26/Rank-OrderStabilityModel22x11x26.txt"
 )
 
 summary(
@@ -805,10 +808,10 @@ summary(
 
 sink()
 
-####Rank Order Stability END####
-####Model Comparisons START####
+#### Rank Order Stability END####
+#### Model Comparisons START####
 sink(
-  "C:/Users/krish/Desktop/University Studies/UoB Masters/MCD/PT2/TrialOne/22x11x26/ModelComparisons22x11x26.txt",
+  "C:/Users/[DIRECTORY_NAME]/PT2/TrialOne/22x11x26/ModelComparisons22x11x26.txt",
   append = TRUE
 )
 
@@ -822,4 +825,4 @@ lavTestLRT(
   EqVMean3x5InvarCFA
 )
 
-####Model Comparisons END####
+#### Model Comparisons END####
